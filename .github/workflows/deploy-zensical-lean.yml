@@ -218,7 +218,8 @@ jobs:
 
       - name: BB3) Verify Lean API output
         run: |
-          if [ ! -f "docbuild/.lake/build/doc/index.html" ]; then
+          if [
+          ! -f "docbuild/.lake/build/doc/index.html" ]; then
             echo "## Lean API output missing" >> "$GITHUB_STEP_SUMMARY"
             echo "Expected docbuild/.lake/build/doc/index.html was not created." \
               >> "$GITHUB_STEP_SUMMARY"
