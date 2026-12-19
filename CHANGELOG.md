@@ -11,10 +11,35 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Highlights
+
+- **Transport across contexts has a precise boundary.** Required and Forbidden
+  carry from one context into the pooled commitments of all contexts, and
+  consistency carries back, all proved in Lean. The converses fail: judgments
+  consistent in every context, none contradicting another directly, can be
+  jointly inconsistent once pooled, on as few as three references. Checking
+  contexts one at a time, or judgments pair by pair, does not establish that
+  carrying them together is consistent.
+
+### Changed
+
 - Update to persistence 0.7.0
 
 ### Added
 
+- `SE.Coreference.Pooled`: `PooledCoReference`, `PooledDistinct`, and
+  `PooledConsistent`, which carry every judgment from every context
+  (unconditional transport, not a proposed criterion), with
+  `required_pooled_of_required`, `forbidden_pooled_of_forbidden`, and
+  `contextConsistent_of_pooledConsistent`.
+- `SETest.Coreference.Pooled`: two contexts over three references, each
+  consistent and with no direct contradiction, whose pooled commitments are
+  inconsistent.
+- **Alloy model** (`src/se_theory_coreference/models/alloy/`):
+  `transport_across_contexts.als` checks what carries across two contexts and
+  brackets the smallest carrier for each failure. Checked by
+  `se-formal-model-kit-java`.
+- `ci-formal-models.yml`: checks the Alloy scenarios on push and pull request.
 - `DECISIONS.md`, for design rationale and standing rules, alongside
   `DOUBTS.md`, following the SE Research Doubts Standard. No standing rules
   are recorded yet.

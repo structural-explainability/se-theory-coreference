@@ -6,6 +6,7 @@ Authors: Denise M. Case
 module -- shake: keep-all
 
 public import SE.Coreference.ContextualCommitments
+public import SE.Coreference.Pooled
 
 /-!
 # SE Theory: Coreference

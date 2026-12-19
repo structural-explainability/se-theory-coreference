@@ -1,0 +1,119 @@
+schema = "se-alloy-scenario-1"
+id = "transport-across-contexts"
+question = "When co-reference judgments from several contexts are carried together without a transport criterion, which statuses carry over, and can judgments that are consistent in each context and never directly contradict each other still conflict once combined?"
+lean = [
+    "COREF.TYPE.DISTINCT_COMMITMENTS",
+    "COREF.DEF.GENERATED_CO_REFERENCE",
+    "COREF.DEF.CONTEXT_CONSISTENT",
+    "COREF.DEF.POOLED_CO_REFERENCE",
+    "COREF.DEF.POOLED_DISTINCT",
+    "COREF.DEF.POOLED_CONSISTENT",
+    "COREF.THM.REQUIRED_POOLED_OF_REQUIRED",
+    "COREF.THM.FORBIDDEN_POOLED_OF_FORBIDDEN",
+    "COREF.THM.CONTEXT_CONSISTENT_OF_POOLED_CONSISTENT",
+    "PS.DEF.CONSISTENT",
+    "PS.DEF.REQUIRED",
+    "PS.DEF.FORBIDDEN",
+    "PS.DEF.UNDETERMINED",
+]
+model = "../transport_across_contexts.als"
+limitations = "Bounded evidence for UM-003 (Transport Across Contexts). Expected outcomes were predicted by hand before the model was written. Pooling carries every judgment from every context, which is unconditional transport, not a proposed transport criterion: it marks the boundary any criterion must respect. Results hold for the stated carrier sizes, with exactly two contexts. The model writes the Persistence definitions directly; it does not open the Persistence models."
+
+# === Joint consistency ===
+
+[[command]]
+label = "EachConsistentImpliesPooled_1"
+kind = "check"
+scope = "for exactly 1 Ref, exactly 2 Ctx"
+expected = "no-counterexample"
+
+[[command]]
+label = "EachConsistentImpliesPooled_2"
+kind = "check"
+scope = "for exactly 2 Ref, exactly 2 Ctx"
+expected = "counterexample-found"
+note = "A direct contradiction: one context asserts a~b, another asserts a!=b."
+
+[[command]]
+label = "NoDirectConflictImpliesPooled_2"
+kind = "check"
+scope = "for exactly 2 Ref, exactly 2 Ctx"
+expected = "no-counterexample"
+
+[[command]]
+label = "NoDirectConflictImpliesPooled_3"
+kind = "check"
+scope = "for exactly 3 Ref, exactly 2 Ctx"
+expected = "counterexample-found"
+note = "No judgment contradicts another directly, yet the pooled judgments generate a pair asserted distinct."
+
+# === Generated co-reference across contexts ===
+
+[[command]]
+label = "PooledGeneratedWithinContexts_2"
+kind = "check"
+scope = "for exactly 2 Ref, exactly 2 Ctx"
+expected = "no-counterexample"
+
+[[command]]
+label = "PooledGeneratedWithinContexts_3"
+kind = "check"
+scope = "for exactly 3 Ref, exactly 2 Ctx"
+expected = "counterexample-found"
+note = "a~b in one context and b~c in another generate a~c, which no context generates."
+
+# === What carries from one context to the pooled judgments ===
+
+[[command]]
+label = "RequiredCarries_5"
+kind = "check"
+scope = "for 5 Ref, exactly 2 Ctx"
+expected = "no-counterexample"
+
+[[command]]
+label = "ForbiddenCarries_5"
+kind = "check"
+scope = "for 5 Ref, exactly 2 Ctx"
+expected = "no-counterexample"
+
+[[command]]
+label = "PooledConsistentRestricts_5"
+kind = "check"
+scope = "for 5 Ref, exactly 2 Ctx"
+expected = "no-counterexample"
+note = "Consistency carries the other way: from the pooled judgments to each context."
+
+# === What no single context determines ===
+
+[[command]]
+label = "UndeterminedEverywhereRequiredPooled_2"
+kind = "run"
+scope = "for exactly 2 Ref, exactly 2 Ctx"
+expected = "no-instance"
+
+[[command]]
+label = "UndeterminedEverywhereRequiredPooled_3"
+kind = "run"
+scope = "for exactly 3 Ref, exactly 2 Ctx"
+expected = "instance-found"
+note = "Undetermined in every context, required once pooled."
+
+[[command]]
+label = "UndeterminedEverywhereForbiddenPooled_2"
+kind = "run"
+scope = "for exactly 2 Ref, exactly 2 Ctx"
+expected = "no-instance"
+
+[[command]]
+label = "UndeterminedEverywhereForbiddenPooled_3"
+kind = "run"
+scope = "for exactly 3 Ref, exactly 2 Ctx"
+expected = "instance-found"
+note = "Undetermined in every context, forbidden once pooled."
+
+[[command]]
+label = "ForbiddenPooledComesFromSomeContext_3"
+kind = "check"
+scope = "for exactly 3 Ref, exactly 2 Ctx"
+expected = "counterexample-found"
+note = "Negative control: a pooled status need not come from any single context."

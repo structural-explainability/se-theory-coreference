@@ -29,3 +29,33 @@ lean_symbol = "SE.Coreference.ContextConsistent"
 lean_kind = "def"
 source_module = "SE.Coreference.ContextualCommitments"
 description = "In a context, the account's co-reference and the distinct-commitments are consistent in the sense of Persistence."
+
+[predicate.PooledCoReference]
+order = 3
+id = "PooledCoReference"
+cite_id = "COREF.DEF.POOLED_CO_REFERENCE"
+name = "Pooled co-reference"
+lean_symbol = "SE.Coreference.PooledCoReference"
+lean_kind = "def"
+source_module = "SE.Coreference.Pooled"
+description = "Two references are judged co-referent in some context. Pooling carries every judgment from every context: unconditional transport, not a proposed transport criterion."
+
+[predicate.PooledDistinct]
+order = 4
+id = "PooledDistinct"
+cite_id = "COREF.DEF.POOLED_DISTINCT"
+name = "Pooled distinct"
+lean_symbol = "SE.Coreference.PooledDistinct"
+lean_kind = "def"
+source_module = "SE.Coreference.Pooled"
+description = "Two references are asserted distinct in some context."
+
+[predicate.PooledConsistent]
+order = 5
+id = "PooledConsistent"
+cite_id = "COREF.DEF.POOLED_CONSISTENT"
+name = "Pooled consistent"
+lean_symbol = "SE.Coreference.PooledConsistent"
+lean_kind = "def"
+source_module = "SE.Coreference.Pooled"
+description = "The pooled co-reference and pooled distinct-commitments are consistent in the sense of Persistence."

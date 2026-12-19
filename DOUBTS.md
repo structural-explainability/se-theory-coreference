@@ -82,6 +82,15 @@ When may a co-reference judgment carry from one context to another?
 Not established.
 What licenses continuation across contexts remains active research.
 
+A boundary is established.
+Pooling every judgment from every context carries Required and Forbidden
+forward and consistency back (`SE.Coreference.Pooled`).
+Judgments consistent in every context, none contradicting another directly,
+can still be jointly inconsistent once pooled (`SETest.Coreference.Pooled`;
+the Alloy model `transport_across_contexts.als` finds no smaller case).
+A transport criterion must therefore account for the closure of the
+judgments it carries, not only for each context or each pair of judgments.
+
 #### Remaining Work
 
 Criteria for transport, with their justification.

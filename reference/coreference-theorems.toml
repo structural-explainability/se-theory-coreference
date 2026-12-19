@@ -51,3 +51,33 @@ lean_symbol = "SE.Coreference.undetermined_of_not_generatedCoReference_of_no_dis
 lean_kind = "theorem"
 source_module = "SE.Coreference.ContextualCommitments"
 description = "With no distinct-commitments, a pair that is not generated co-referent is undetermined, not distinct. The failure to establish co-reference is not evidence of distinctness."
+
+[theorem.RequiredPooledOfRequired]
+order = 5
+id = "RequiredPooledOfRequired"
+cite_id = "COREF.THM.REQUIRED_POOLED_OF_REQUIRED"
+name = "Required pairs carry into pooled commitments"
+lean_symbol = "SE.Coreference.required_pooled_of_required"
+lean_kind = "theorem"
+source_module = "SE.Coreference.Pooled"
+description = "A pair required in one context is required once all contexts are pooled."
+
+[theorem.ForbiddenPooledOfForbidden]
+order = 6
+id = "ForbiddenPooledOfForbidden"
+cite_id = "COREF.THM.FORBIDDEN_POOLED_OF_FORBIDDEN"
+name = "Forbidden pairs carry into pooled commitments"
+lean_symbol = "SE.Coreference.forbidden_pooled_of_forbidden"
+lean_kind = "theorem"
+source_module = "SE.Coreference.Pooled"
+description = "A pair forbidden in one context is forbidden once all contexts are pooled."
+
+[theorem.ContextConsistentOfPooledConsistent]
+order = 7
+id = "ContextConsistentOfPooledConsistent"
+cite_id = "COREF.THM.CONTEXT_CONSISTENT_OF_POOLED_CONSISTENT"
+name = "Pooled consistency gives consistency in each context"
+lean_symbol = "SE.Coreference.contextConsistent_of_pooledConsistent"
+lean_kind = "theorem"
+source_module = "SE.Coreference.Pooled"
+description = "If the pooled commitments are consistent, so are the commitments of each context. The converse fails, even when no judgment contradicts another directly."

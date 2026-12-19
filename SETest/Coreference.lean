@@ -6,6 +6,7 @@ Authors: Denise M. Case
 module -- shake: keep-all
 
 import SETest.Coreference.ContextualCommitments
+import SETest.Coreference.Pooled
 
 /-!
 # Coreference Tests
