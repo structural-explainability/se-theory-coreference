@@ -13,6 +13,16 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 - Update to persistence 0.7.0
 
+### Added
+
+- `DECISIONS.md`, for design rationale and standing rules, alongside
+  `DOUBTS.md`, following the SE Research Doubts Standard. No standing rules
+  are recorded yet.
+
+### Fixed
+
+- `docs/en/index.md`: a doubled list marker on the Research Doubts link.
+
 ---
 
 ## [0.2.1] - 2026-10-30
