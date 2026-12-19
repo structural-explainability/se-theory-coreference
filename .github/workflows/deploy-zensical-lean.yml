@@ -174,8 +174,6 @@ jobs:
           lake update se-theory-coreference
 
           # Build all theory libraries first so their .olean files exist.
-          lake build SE.NeutralSubstrate
-          lake build SE.Persistence
           lake build SE.Coreference
 
           # These packages all own modules below the shared SE.* namespace.
@@ -216,8 +214,6 @@ jobs:
           merge_se "$NS_LIB" "$PERSIST_LIB"
 
           # Generate API documentation for the complete theory dependency chain.
-          lake build SE.NeutralSubstrate:docs
-          lake build SE.IdentityRegimes:docs
           lake build SE.Coreference:docs
 
       - name: BB3) Verify Lean API output
