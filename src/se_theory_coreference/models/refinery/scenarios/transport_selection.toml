@@ -1,0 +1,80 @@
+schema = "se-refinery-scenario-1"
+id = "coreference-transport-selection"
+question = "When judgments from two consistent contexts conflict only once pooled, does joint consistency decide which judgments may be carried, or does a transport criterion need information the theory does not supply?"
+lean = [
+  "COREF.DEF.POOLED_CO_REFERENCE",
+  "COREF.DEF.POOLED_DISTINCT",
+  "COREF.DEF.POOLED_CONSISTENT",
+  "COREF.DEF.CONTEXT_CONSISTENT",
+  "COREF.THM.CONTEXT_CONSISTENT_OF_POOLED_CONSISTENT",
+]
+problem = "../transport_selection.problem"
+limitations = "Closed carrier of three references and two contexts, the smallest conflicting case found by the Alloy model. Selections are of whole judgments. Generation results are the generator's report, not proofs. The results bound what joint consistency decides; they do not propose a transport criterion (UM-003 stays open)."
+
+[[task]]
+label = "nothing-decided"
+kind = "propagate"
+expected = "consistent"
+note = "Prediction: with every selection open, propagation decides no carried judgment and no cross-context pair."
+
+[task.values]
+"carriedSame(a, b)" = "unknown"
+"carriedSame(b, c)" = "unknown"
+"carriedDistinct(a, c)" = "unknown"
+"E(a, c)" = "unknown"
+
+[[task]]
+label = "some-selection"
+kind = "generate"
+requires = "nothing-decided"
+expected = "success"
+
+[[task]]
+label = "carry-all"
+kind = "generate"
+requires = "some-selection"
+statements = ["carriedSame(a, b).", "carriedSame(b, c).", "carriedDistinct(a, c)."]
+expected = "unsatisfiable"
+note = "Unconditional pooling is inconsistent (as in Lean and Alloy)."
+
+[[task]]
+label = "carry-all-propagated"
+kind = "propagate"
+statements = ["carriedSame(a, b).", "carriedSame(b, c).", "carriedDistinct(a, c)."]
+expected = "inconsistent"
+note = "The contradiction is found by propagation alone, and lands on the pair a~c."
+
+[task.values]
+"E(a, c)" = "error"
+
+[[task]]
+label = "drop-distinct"
+kind = "generate"
+requires = "some-selection"
+statements = ["carriedSame(a, b).", "carriedSame(b, c).", "!carriedDistinct(a, c)."]
+expected = "success"
+
+[[task]]
+label = "drop-k1-same"
+kind = "generate"
+requires = "some-selection"
+statements = ["!carriedSame(a, b).", "carriedSame(b, c).", "carriedDistinct(a, c)."]
+expected = "success"
+note = "Carrying exactly context k2 is consistent (COREF.DEF.CONTEXT_CONSISTENT)."
+
+[[task]]
+label = "drop-k2-same"
+kind = "generate"
+requires = "some-selection"
+statements = ["carriedSame(a, b).", "!carriedSame(b, c).", "carriedDistinct(a, c)."]
+expected = "success"
+note = "With drop-distinct and drop-k1-same: each judgment can be dropped to restore consistency, so joint consistency leaves three maximal selections and does not say which judgment to drop."
+
+[[task]]
+label = "consistent-selections"
+kind = "generate"
+requires = "some-selection"
+solutions = 50
+solution_count = 15
+expected = "success"
+note = "Predicted by counting (selection, E) pairs over the five partitions of {a, b, c}: nothing carried 5; a~b alone 2; b~c alone 2; a and c distinct alone 3; each pair of judgments 1 (three pairs); all three 0. Total 15."

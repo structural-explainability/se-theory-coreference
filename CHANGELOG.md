@@ -11,6 +11,24 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Added
+
+- **Refinery models** (`src/se_theory_coreference/models/refinery/`): the
+  smallest pooling conflict (k1: a~b; k2: b~c and a, c distinct) with the
+  selection of carried judgments left unknown. Checked by
+  se-formal-model-kit-java 0.2.0 or later; needs Java 25 or later.
+  - **Theoretical finding:** joint consistency (`COREF.DEF.POOLED_CONSISTENT`)
+    rules out carrying all three judgments but leaves three maximal selections,
+    each dropping a different judgment, and forces no judgment in or out.
+    So a transport criterion for UM-003 must add information the current
+    theory does not supply, such as priority or warrant of judgments.
+  - **Computational evidence:** all eight tasks observed as predicted, with
+    expected outcomes written before the first run; the contradiction of full
+    pooling is found by propagation alone, on a~c; 15 (selection, relation)
+    pairs, as counted in advance. Bounded evidence on one three-reference case.
+  - **Consequence:** UM-003 stays open, with a sharper statement of what an
+    answer has to provide.
+
 ---
 
 ## [0.3.0] - 2026-12-19

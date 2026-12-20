@@ -1,0 +1,77 @@
+% transport_selection.problem
+%
+% Which co-reference judgments can be carried together out of their contexts?
+%
+% Context k1 judges a and b co-referent. Context k2 judges b and c co-referent
+% and a and c distinct. Each context is consistent and no judgment contradicts
+% another directly; pooled, they are inconsistent (SETest.Coreference.Pooled,
+% the Alloy model transport_across_contexts.als).
+%
+% Here pooling is not unconditional. Whether each judgment is carried is
+% unknown, and Refinery completes the selection together with a co-reference
+% relation E admissible for the carried judgments. A transport criterion
+% (UM-003, open) would decide the selection; this problem asks what joint
+% consistency alone decides.
+%
+% Lean definitions and theorems (reference/):
+%   COREF.DEF.POOLED_CO_REFERENCE, COREF.DEF.POOLED_DISTINCT,
+%   COREF.DEF.POOLED_CONSISTENT, COREF.DEF.CONTEXT_CONSISTENT,
+%   COREF.THM.CONTEXT_CONSISTENT_OF_POOLED_CONSISTENT
+%   and the Persistence definitions they use (PS.DEF.ADMISSIBLE).
+%
+% The admissibility errors and equivalence-law propagation rules are written
+% from the Persistence definitions, with references as the carrier; a theory
+% repository cannot import another repository's models.
+
+problem transport_selection.
+
+class Reference.
+class Context.
+
+% Judgments recorded in each context.
+pred sameIn(Context k, Reference x, Reference y).
+pred distinctIn(Context k, Reference x, Reference y).
+default !sameIn(*, *, *).
+default !distinctIn(*, *, *).
+
+% Carried judgments: the pooled commitments under a selection.
+pred carriedSame(Reference x, Reference y).
+pred carriedDistinct(Reference x, Reference y).
+default !carriedSame(*, *).
+default !carriedDistinct(*, *).
+pred judgedSame(Reference x, Reference y) <-> sameIn(k, x, y).
+pred judgedDistinct(Reference x, Reference y) <-> distinctIn(k, x, y).
+error carriedUnjudgedSame(Reference x, Reference y) <-> carriedSame(x, y), !judgedSame(x, y).
+error carriedUnjudgedDistinct(Reference x, Reference y) <-> carriedDistinct(x, y), !judgedDistinct(x, y).
+
+% A co-reference relation admissible for the carried judgments.
+pred E(Reference x, Reference y).
+error notReflexive(Reference x) <-> !E(x, x).
+error notSymmetric(Reference x, Reference y) <-> E(x, y), !E(y, x).
+error notTransitive(Reference x, Reference y, Reference z) <-> E(x, y), E(y, z), !E(x, z).
+error sameNotIdentified(Reference x, Reference y) <-> carriedSame(x, y), !E(x, y).
+error distinctIdentified(Reference x, Reference y) <-> carriedDistinct(x, y), E(x, y).
+
+propagation rule reflexive(Reference x) ==> E(x, x).
+propagation rule same(Reference x, Reference y) <-> must carriedSame(x, y) ==> E(x, y).
+propagation rule symmetric(Reference x, Reference y) <-> must E(x, y) ==> E(y, x).
+propagation rule transitive(Reference x, Reference y, Reference z) <->
+    must E(x, y), must E(y, z) ==> E(x, z).
+propagation rule distinct(Reference x, Reference y) <-> must carriedDistinct(x, y) ==> !E(x, y).
+propagation rule separate(Reference x, Reference y, Reference z) <->
+    must E(x, y), must !E(y, z) ==> !E(x, z).
+propagation rule separateSymmetric(Reference x, Reference y) <-> must !E(x, y) ==> !E(y, x).
+
+Reference(a). Reference(b). Reference(c).
+Context(k1). Context(k2).
+!exists(Reference::new).
+!exists(Context::new).
+
+sameIn(k1, a, b).
+sameIn(k2, b, c).
+distinctIn(k2, a, c).
+
+% Not decided: which judgments are carried.
+?carriedSame(a, b).
+?carriedSame(b, c).
+?carriedDistinct(a, c).
