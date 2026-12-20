@@ -89,7 +89,7 @@ jobs:
       # ============================================================
 
       - name: AA1) Set up Lean
-        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
         with:
           build: false
           test: false
@@ -218,8 +218,7 @@ jobs:
 
       - name: BB3) Verify Lean API output
         run: |
-          if [
-          ! -f "docbuild/.lake/build/doc/index.html" ]; then
+          if [ ! -f "docbuild/.lake/build/doc/index.html" ]; then
             echo "## Lean API output missing" >> "$GITHUB_STEP_SUMMARY"
             echo "Expected docbuild/.lake/build/doc/index.html was not created." \
               >> "$GITHUB_STEP_SUMMARY"
