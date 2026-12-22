@@ -11,6 +11,10 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+---
+
+## [0.4.0] - 2026-12-22
+
 ### Added
 
 - **Refinery models** (`src/se_theory_coreference/models/refinery/`): the
@@ -28,6 +32,11 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
     pairs, as counted in advance. Bounded evidence on one three-reference case.
   - **Consequence:** UM-003 stays open, with a sharper statement of what an
     answer has to provide.
+
+### Changed
+
+- Depends on se-theory-persistence `v0.8.0` (was `v0.7.0`). No Lean source changes were needed.
+- Updated support files with `uvx pup-up@latest`.
 
 ---
 
@@ -175,7 +184,7 @@ If Mac/linux, use `bash sit.sh`.
 
 ```shell
 ./rel.ps1
-./sit.ps1
+./sit-src-zensical-only.ps1
 uvx cffconvert --validate
 uvx --with packaging validate-pyproject pyproject.toml
 uvx se-manifest-schema validate-manifest --strict
@@ -211,7 +220,8 @@ git push origin :refs/tags/vX.Y.Z
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/se-theory-coreference/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/structural-explainability/se-theory-coreference/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/structural-explainability/se-theory-coreference/releases/tag/v0.4.0
 [0.3.0]: https://github.com/structural-explainability/se-theory-coreference/releases/tag/v0.3.0
 [0.2.1]: https://github.com/structural-explainability/se-theory-coreference/releases/tag/v0.2.1
 [0.2.0]: https://github.com/structural-explainability/se-theory-coreference/releases/tag/v0.2.0
