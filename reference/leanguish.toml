@@ -1,0 +1,49 @@
+# ============================================================
+# reference/leanguish.toml
+# ============================================================
+# Introduction and starting points for the Leanguish pages.
+#
+# WHY: Say what motivates this repository and which names to read first.
+# REQ: Names MUST be full Lean names that the reference tables list.
+# OBS: Descriptions, readings, and dependencies come from their own sources.
+#      Do not repeat them here.
+# OBS: This file is optional, and so is each entry.
+
+schema = "se-leanguish"
+schema_version = "0.1.0"
+
+# === Introduction ===
+
+[overview]
+# Plain text. A blank line starts a new paragraph.
+introduction = """
+Different records, names, and identifiers may refer to the same physical
+object, event, or other entity. A maintenance record and an inspection
+report, for example, may identify the same piece of equipment even though
+they use different identifiers.
+
+Coreference theory formalizes judgments that references identify the same
+entity within a specified context, and investigates the consequences and
+consistency of those judgments. The absence of an established correspondence
+does not, by itself, establish that two references identify different
+entities. The theory does not determine when a judgment of coreference is
+warranted; that requires evidence about the entities concerned.
+"""
+
+# === Reading Order ===
+
+[reading]
+# A few names to read first, in order.
+start = [
+    "SE.Coreference.GeneratedCoReference",
+    "SE.Coreference.DistinctCommitments",
+    "SE.Coreference.ContextConsistent",
+    "SE.Coreference.contextConsistent_iff_exists_admissible",
+    "SE.Coreference.undetermined_of_not_generatedCoReference_of_no_distinct",
+]
+
+# Other names that deserve emphasis.
+highlight = [
+    "SE.Coreference.PooledConsistent",
+    "SE.Coreference.contextConsistent_of_pooledConsistent",
+]
