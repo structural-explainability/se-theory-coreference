@@ -13,6 +13,24 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
+## [0.6.0] - 2026-12-29
+
+### Changed
+
+- Updated Neutral Substrate to v0.15.0 and Persistence to v0.11.0.
+- Updated Lean to v4.37.1 in the library and `lint/`, with Batteries v4.37.0
+  in `lint/`. Batteries has no v4.37.1 tag.
+- The lint driver imports `Batteries.Linter` in place of the deprecated
+  `Batteries.Tactic.Lint`, and no longer has a `module` header, which hid
+  theorem proofs from the linters. The list of linters is unchanged. One of
+  them, `unusedHavesSuffices`, finds nothing at present, because Batteries has
+  turned its test off.
+- Updated the shared project files with `pup-up`.
+- Docs deployment uses no caches, so that old files are never published.
+- The release procedure no longer waits for the docs deployment before tagging.
+
+---
+
 ## [0.5.0] - 2026-12-27
 
 ### Added
@@ -219,6 +237,10 @@ Verify that all required GitHub Actions complete successfully.
 
 ### Task 4. Tag and Push the Release
 
+Verify that every workflow except Docs Deploy succeeds on GitHub.
+Do not wait for Docs Deploy. It publishes pages and does not check the theory.
+Look at it after tagging, and fix any problem in a later commit.
+
 After the required GitHub Actions succeed:
 
 ```shell
@@ -235,7 +257,8 @@ git push origin :refs/tags/vX.Y.Z
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/se-theory-coreference/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/structural-explainability/se-theory-coreference/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/structural-explainability/se-theory-coreference/releases/tag/v0.6.0
 [0.5.0]: https://github.com/structural-explainability/se-theory-coreference/releases/tag/v0.5.0
 [0.4.0]: https://github.com/structural-explainability/se-theory-coreference/releases/tag/v0.4.0
 [0.3.0]: https://github.com/structural-explainability/se-theory-coreference/releases/tag/v0.3.0
